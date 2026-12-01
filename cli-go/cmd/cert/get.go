@@ -43,7 +43,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, cert, &output.TableDef{
 				Headers: []string{"ID", "NICE NAME", "PROVIDER", "DOMAINS", "EXPIRES"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					ct := item.(*client.Certificate)
 					domains := strings.Join(ct.DomainNames, ", ")
 					expires := "N/A"

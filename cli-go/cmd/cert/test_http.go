@@ -28,7 +28,7 @@ Examples:
   nginxpm cert test-http example.com www.example.com`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			body := map[string]interface{}{
+			body := map[string]any{
 				"domains": args,
 			}
 

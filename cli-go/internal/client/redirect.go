@@ -6,24 +6,24 @@ import (
 )
 
 type RedirectHost struct {
-	ID                int                    `json:"id"`
-	CreatedOn         string                 `json:"created_on"`
-	ModifiedOn        string                 `json:"modified_on"`
-	OwnerUserID       int                    `json:"owner_user_id"`
-	DomainNames       []string               `json:"domain_names"`
-	ForwardScheme     string                 `json:"forward_scheme"`
-	ForwardHTTPCode   int                    `json:"forward_http_code"`
-	ForwardDomainName string                 `json:"forward_domain_name"`
-	PreservePath      Bool                   `json:"preserve_path"`
-	CertificateID     interface{}            `json:"certificate_id"`
-	SSLForced         Bool                   `json:"ssl_forced"`
-	HSTSEnabled       Bool                   `json:"hsts_enabled"`
-	HSTSSubdomains    Bool                   `json:"hsts_subdomains"`
-	HTTP2Support      Bool                   `json:"http2_support"`
-	BlockExploits     Bool                   `json:"block_exploits"`
-	AdvancedConfig    string                 `json:"advanced_config"`
-	Enabled           Bool                   `json:"enabled"`
-	Meta              map[string]interface{} `json:"meta"`
+	ID                int            `json:"id"`
+	CreatedOn         string         `json:"created_on"`
+	ModifiedOn        string         `json:"modified_on"`
+	OwnerUserID       int            `json:"owner_user_id"`
+	DomainNames       []string       `json:"domain_names"`
+	ForwardScheme     string         `json:"forward_scheme"`
+	ForwardHTTPCode   int            `json:"forward_http_code"`
+	ForwardDomainName string         `json:"forward_domain_name"`
+	PreservePath      Bool           `json:"preserve_path"`
+	CertificateID     any            `json:"certificate_id"`
+	SSLForced         Bool           `json:"ssl_forced"`
+	HSTSEnabled       Bool           `json:"hsts_enabled"`
+	HSTSSubdomains    Bool           `json:"hsts_subdomains"`
+	HTTP2Support      Bool           `json:"http2_support"`
+	BlockExploits     Bool           `json:"block_exploits"`
+	AdvancedConfig    string         `json:"advanced_config"`
+	Enabled           Bool           `json:"enabled"`
+	Meta              map[string]any `json:"meta"`
 }
 
 func (c *Client) ListRedirectHosts(ctx context.Context) ([]RedirectHost, error) {
@@ -50,7 +50,7 @@ func (c *Client) GetRedirectHost(ctx context.Context, id int) (*RedirectHost, er
 	return &host, nil
 }
 
-func (c *Client) CreateRedirectHost(ctx context.Context, body interface{}) (*RedirectHost, error) {
+func (c *Client) CreateRedirectHost(ctx context.Context, body any) (*RedirectHost, error) {
 	resp, err := c.Post(ctx, "/api/nginx/redirection-hosts", body)
 	if err != nil {
 		return nil, err
@@ -62,7 +62,7 @@ func (c *Client) CreateRedirectHost(ctx context.Context, body interface{}) (*Red
 	return &host, nil
 }
 
-func (c *Client) UpdateRedirectHost(ctx context.Context, id int, body interface{}) (*RedirectHost, error) {
+func (c *Client) UpdateRedirectHost(ctx context.Context, id int, body any) (*RedirectHost, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/nginx/redirection-hosts/%d", id), body)
 	if err != nil {
 		return nil, err

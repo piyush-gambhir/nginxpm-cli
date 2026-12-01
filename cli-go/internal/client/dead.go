@@ -6,19 +6,19 @@ import (
 )
 
 type DeadHost struct {
-	ID             int                    `json:"id"`
-	CreatedOn      string                 `json:"created_on"`
-	ModifiedOn     string                 `json:"modified_on"`
-	OwnerUserID    int                    `json:"owner_user_id"`
-	DomainNames    []string               `json:"domain_names"`
-	CertificateID  interface{}            `json:"certificate_id"`
-	SSLForced      Bool                   `json:"ssl_forced"`
-	HSTSEnabled    Bool                   `json:"hsts_enabled"`
-	HSTSSubdomains Bool                   `json:"hsts_subdomains"`
-	HTTP2Support   Bool                   `json:"http2_support"`
-	AdvancedConfig string                 `json:"advanced_config"`
-	Enabled        Bool                   `json:"enabled"`
-	Meta           map[string]interface{} `json:"meta"`
+	ID             int            `json:"id"`
+	CreatedOn      string         `json:"created_on"`
+	ModifiedOn     string         `json:"modified_on"`
+	OwnerUserID    int            `json:"owner_user_id"`
+	DomainNames    []string       `json:"domain_names"`
+	CertificateID  any            `json:"certificate_id"`
+	SSLForced      Bool           `json:"ssl_forced"`
+	HSTSEnabled    Bool           `json:"hsts_enabled"`
+	HSTSSubdomains Bool           `json:"hsts_subdomains"`
+	HTTP2Support   Bool           `json:"http2_support"`
+	AdvancedConfig string         `json:"advanced_config"`
+	Enabled        Bool           `json:"enabled"`
+	Meta           map[string]any `json:"meta"`
 }
 
 func (c *Client) ListDeadHosts(ctx context.Context) ([]DeadHost, error) {
@@ -45,7 +45,7 @@ func (c *Client) GetDeadHost(ctx context.Context, id int) (*DeadHost, error) {
 	return &host, nil
 }
 
-func (c *Client) CreateDeadHost(ctx context.Context, body interface{}) (*DeadHost, error) {
+func (c *Client) CreateDeadHost(ctx context.Context, body any) (*DeadHost, error) {
 	resp, err := c.Post(ctx, "/api/nginx/dead-hosts", body)
 	if err != nil {
 		return nil, err
@@ -57,7 +57,7 @@ func (c *Client) CreateDeadHost(ctx context.Context, body interface{}) (*DeadHos
 	return &host, nil
 }
 
-func (c *Client) UpdateDeadHost(ctx context.Context, id int, body interface{}) (*DeadHost, error) {
+func (c *Client) UpdateDeadHost(ctx context.Context, id int, body any) (*DeadHost, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/nginx/dead-hosts/%d", id), body)
 	if err != nil {
 		return nil, err

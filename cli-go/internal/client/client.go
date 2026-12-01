@@ -121,11 +121,11 @@ func (c *Client) Get(ctx context.Context, path string) (*Response, error) {
 	return c.do(ctx, http.MethodGet, path, nil)
 }
 
-func (c *Client) Post(ctx context.Context, path string, body interface{}) (*Response, error) {
+func (c *Client) Post(ctx context.Context, path string, body any) (*Response, error) {
 	return c.do(ctx, http.MethodPost, path, body)
 }
 
-func (c *Client) Put(ctx context.Context, path string, body interface{}) (*Response, error) {
+func (c *Client) Put(ctx context.Context, path string, body any) (*Response, error) {
 	return c.do(ctx, http.MethodPut, path, body)
 }
 
@@ -153,7 +153,7 @@ func (c *Client) PostMultipart(ctx context.Context, path string, body io.Reader,
 	return &Response{HTTPResponse: resp, RequestURL: url}, nil
 }
 
-func (c *Client) do(ctx context.Context, method, path string, body interface{}) (*Response, error) {
+func (c *Client) do(ctx context.Context, method, path string, body any) (*Response, error) {
 	url := c.BaseURL + path
 
 	var bodyReader io.Reader
@@ -187,7 +187,7 @@ func (c *Client) do(ctx context.Context, method, path string, body interface{}) 
 	return &Response{HTTPResponse: resp, RequestURL: url}, nil
 }
 
-func (c *Client) doNoAuth(ctx context.Context, method, path string, body interface{}) (*Response, error) {
+func (c *Client) doNoAuth(ctx context.Context, method, path string, body any) (*Response, error) {
 	url := c.BaseURL + path
 
 	var bodyReader io.Reader

@@ -6,27 +6,27 @@ import (
 )
 
 type ProxyHost struct {
-	ID                    int                    `json:"id"`
-	CreatedOn             string                 `json:"created_on"`
-	ModifiedOn            string                 `json:"modified_on"`
-	OwnerUserID           int                    `json:"owner_user_id"`
-	DomainNames           []string               `json:"domain_names"`
-	ForwardHost           string                 `json:"forward_host"`
-	ForwardPort           int                    `json:"forward_port"`
-	ForwardScheme         string                 `json:"forward_scheme"`
-	AccessListID          int                    `json:"access_list_id"`
-	CertificateID         interface{}            `json:"certificate_id"`
-	SSLForced             Bool                   `json:"ssl_forced"`
-	HSTSEnabled           Bool                   `json:"hsts_enabled"`
-	HSTSSubdomains        Bool                   `json:"hsts_subdomains"`
-	HTTP2Support          Bool                   `json:"http2_support"`
-	BlockExploits         Bool                   `json:"block_exploits"`
-	CachingEnabled        Bool                   `json:"caching_enabled"`
-	AllowWebsocketUpgrade Bool                   `json:"allow_websocket_upgrade"`
-	AdvancedConfig        string                 `json:"advanced_config"`
-	Enabled               Bool                   `json:"enabled"`
-	Meta                  map[string]interface{} `json:"meta"`
-	Locations             []ProxyLocation        `json:"locations"`
+	ID                    int             `json:"id"`
+	CreatedOn             string          `json:"created_on"`
+	ModifiedOn            string          `json:"modified_on"`
+	OwnerUserID           int             `json:"owner_user_id"`
+	DomainNames           []string        `json:"domain_names"`
+	ForwardHost           string          `json:"forward_host"`
+	ForwardPort           int             `json:"forward_port"`
+	ForwardScheme         string          `json:"forward_scheme"`
+	AccessListID          int             `json:"access_list_id"`
+	CertificateID         any             `json:"certificate_id"`
+	SSLForced             Bool            `json:"ssl_forced"`
+	HSTSEnabled           Bool            `json:"hsts_enabled"`
+	HSTSSubdomains        Bool            `json:"hsts_subdomains"`
+	HTTP2Support          Bool            `json:"http2_support"`
+	BlockExploits         Bool            `json:"block_exploits"`
+	CachingEnabled        Bool            `json:"caching_enabled"`
+	AllowWebsocketUpgrade Bool            `json:"allow_websocket_upgrade"`
+	AdvancedConfig        string          `json:"advanced_config"`
+	Enabled               Bool            `json:"enabled"`
+	Meta                  map[string]any  `json:"meta"`
+	Locations             []ProxyLocation `json:"locations"`
 }
 
 type ProxyLocation struct {
@@ -62,7 +62,7 @@ func (c *Client) GetProxyHost(ctx context.Context, id int) (*ProxyHost, error) {
 	return &host, nil
 }
 
-func (c *Client) CreateProxyHost(ctx context.Context, body interface{}) (*ProxyHost, error) {
+func (c *Client) CreateProxyHost(ctx context.Context, body any) (*ProxyHost, error) {
 	resp, err := c.Post(ctx, "/api/nginx/proxy-hosts", body)
 	if err != nil {
 		return nil, err
@@ -74,7 +74,7 @@ func (c *Client) CreateProxyHost(ctx context.Context, body interface{}) (*ProxyH
 	return &host, nil
 }
 
-func (c *Client) UpdateProxyHost(ctx context.Context, id int, body interface{}) (*ProxyHost, error) {
+func (c *Client) UpdateProxyHost(ctx context.Context, id int, body any) (*ProxyHost, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/nginx/proxy-hosts/%d", id), body)
 	if err != nil {
 		return nil, err

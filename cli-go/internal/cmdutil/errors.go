@@ -7,7 +7,7 @@ import (
 	"github.com/piyush-gambhir/nginxpm-cli/cli-go/internal/client"
 )
 
-func FlagErrorf(format string, args ...interface{}) error {
+func FlagErrorf(format string, args ...any) error {
 	return fmt.Errorf(format, args...)
 }
 

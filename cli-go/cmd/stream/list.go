@@ -44,7 +44,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, streams, &output.TableDef{
 				Headers: []string{"ID", "INCOMING PORT", "FORWARD TO", "TCP", "UDP", "ENABLED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					s := item.(client.Stream)
 					tcp := "no"
 					if s.TCPForwarding {

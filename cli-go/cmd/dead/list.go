@@ -45,7 +45,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, hosts, &output.TableDef{
 				Headers: []string{"ID", "DOMAINS", "SSL", "ENABLED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					h := item.(client.DeadHost)
 					ssl := "no"
 					if h.SSLForced {

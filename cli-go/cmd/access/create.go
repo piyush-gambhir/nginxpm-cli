@@ -29,7 +29,7 @@ Examples:
 				return cmdutil.FlagErrorf("required flag --file (-f) not set")
 			}
 
-			var body map[string]interface{}
+			var body map[string]any
 			if err := cmdutil.UnmarshalInput(file, &body); err != nil {
 				return err
 			}

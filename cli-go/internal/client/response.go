@@ -30,7 +30,7 @@ type Response struct {
 	RequestURL   string
 }
 
-func (r *Response) JSON(v interface{}) error {
+func (r *Response) JSON(v any) error {
 	defer r.HTTPResponse.Body.Close()
 
 	body, err := readAllLimited(r.HTTPResponse.Body)

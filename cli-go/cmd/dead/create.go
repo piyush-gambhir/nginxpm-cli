@@ -30,7 +30,7 @@ Examples:
 				return cmdutil.FlagErrorf("file is required (-f)")
 			}
 
-			var body interface{}
+			var body any
 			if err := cmdutil.UnmarshalInput(file, &body); err != nil {
 				return err
 			}
