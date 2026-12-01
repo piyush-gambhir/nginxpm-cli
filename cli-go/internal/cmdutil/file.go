@@ -26,7 +26,7 @@ func ReadInput(path string) ([]byte, error) {
 	return data, nil
 }
 
-func UnmarshalInput(path string, v interface{}) error {
+func UnmarshalInput(path string, v any) error {
 	data, err := ReadInput(path)
 	if err != nil {
 		return err

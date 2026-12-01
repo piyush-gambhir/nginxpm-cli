@@ -7,16 +7,16 @@ import (
 )
 
 type AccessList struct {
-	ID          int                    `json:"id"`
-	CreatedOn   string                 `json:"created_on"`
-	ModifiedOn  string                 `json:"modified_on"`
-	OwnerUserID int                    `json:"owner_user_id"`
-	Name        string                 `json:"name"`
-	SatisfyAny  Bool                   `json:"satisfy_any"`
-	PassAuth    Bool                   `json:"pass_auth"`
-	Items       json.RawMessage        `json:"items"`
-	Clients     json.RawMessage        `json:"clients"`
-	Meta        map[string]interface{} `json:"meta"`
+	ID          int             `json:"id"`
+	CreatedOn   string          `json:"created_on"`
+	ModifiedOn  string          `json:"modified_on"`
+	OwnerUserID int             `json:"owner_user_id"`
+	Name        string          `json:"name"`
+	SatisfyAny  Bool            `json:"satisfy_any"`
+	PassAuth    Bool            `json:"pass_auth"`
+	Items       json.RawMessage `json:"items"`
+	Clients     json.RawMessage `json:"clients"`
+	Meta        map[string]any  `json:"meta"`
 }
 
 func (c *Client) ListAccessLists(ctx context.Context) ([]AccessList, error) {
@@ -43,7 +43,7 @@ func (c *Client) GetAccessList(ctx context.Context, id int) (*AccessList, error)
 	return &list, nil
 }
 
-func (c *Client) CreateAccessList(ctx context.Context, body interface{}) (*AccessList, error) {
+func (c *Client) CreateAccessList(ctx context.Context, body any) (*AccessList, error) {
 	resp, err := c.Post(ctx, "/api/nginx/access-lists", body)
 	if err != nil {
 		return nil, err
@@ -55,7 +55,7 @@ func (c *Client) CreateAccessList(ctx context.Context, body interface{}) (*Acces
 	return &list, nil
 }
 
-func (c *Client) UpdateAccessList(ctx context.Context, id int, body interface{}) (*AccessList, error) {
+func (c *Client) UpdateAccessList(ctx context.Context, id int, body any) (*AccessList, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/nginx/access-lists/%d", id), body)
 	if err != nil {
 		return nil, err

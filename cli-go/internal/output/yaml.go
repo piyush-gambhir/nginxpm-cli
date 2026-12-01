@@ -10,13 +10,13 @@ import (
 
 type YAMLFormatter struct{}
 
-func (f *YAMLFormatter) Format(w io.Writer, data interface{}, _ *TableDef) error {
+func (f *YAMLFormatter) Format(w io.Writer, data any, _ *TableDef) error {
 	jsonBytes, err := json.Marshal(data)
 	if err != nil {
 		return fmt.Errorf("marshaling YAML: %w", err)
 	}
 
-	var normalized interface{}
+	var normalized any
 	if err := yaml.Unmarshal(jsonBytes, &normalized); err != nil {
 		return fmt.Errorf("marshaling YAML: %w", err)
 	}

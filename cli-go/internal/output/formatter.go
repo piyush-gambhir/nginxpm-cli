@@ -15,11 +15,11 @@ const (
 
 type TableDef struct {
 	Headers []string
-	RowFunc func(item interface{}) []string
+	RowFunc func(item any) []string
 }
 
 type Formatter interface {
-	Format(w io.Writer, data interface{}, tableDef *TableDef) error
+	Format(w io.Writer, data any, tableDef *TableDef) error
 }
 
 func NewFormatter(format string) (Formatter, error) {
@@ -35,7 +35,7 @@ func NewFormatter(format string) (Formatter, error) {
 	}
 }
 
-func Print(w io.Writer, format string, data interface{}, tableDef *TableDef) error {
+func Print(w io.Writer, format string, data any, tableDef *TableDef) error {
 	f, err := NewFormatter(format)
 	if err != nil {
 		return err

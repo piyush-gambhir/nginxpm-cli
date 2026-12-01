@@ -6,9 +6,9 @@ import (
 )
 
 type Setting struct {
-	ID    string                 `json:"id"`
-	Value interface{}            `json:"value"`
-	Meta  map[string]interface{} `json:"meta"`
+	ID    string         `json:"id"`
+	Value any            `json:"value"`
+	Meta  map[string]any `json:"meta"`
 }
 
 func (c *Client) ListSettings(ctx context.Context) ([]Setting, error) {
@@ -35,7 +35,7 @@ func (c *Client) GetSetting(ctx context.Context, id string) (*Setting, error) {
 	return &setting, nil
 }
 
-func (c *Client) UpdateSetting(ctx context.Context, id string, body interface{}) (*Setting, error) {
+func (c *Client) UpdateSetting(ctx context.Context, id string, body any) (*Setting, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/settings/%s", id), body)
 	if err != nil {
 		return nil, err

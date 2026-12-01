@@ -44,7 +44,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, lists, &output.TableDef{
 				Headers: []string{"ID", "NAME", "SATISFY ANY", "PASS AUTH"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					al := item.(client.AccessList)
 					satisfyAny := "no"
 					if al.SatisfyAny {

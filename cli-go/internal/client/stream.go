@@ -6,18 +6,18 @@ import (
 )
 
 type Stream struct {
-	ID             int                    `json:"id"`
-	CreatedOn      string                 `json:"created_on"`
-	ModifiedOn     string                 `json:"modified_on"`
-	OwnerUserID    int                    `json:"owner_user_id"`
-	IncomingPort   int                    `json:"incoming_port"`
-	ForwardingHost string                 `json:"forwarding_host"`
-	ForwardingPort int                    `json:"forwarding_port"`
-	TCPForwarding  Bool                   `json:"tcp_forwarding"`
-	UDPForwarding  Bool                   `json:"udp_forwarding"`
-	CertificateID  interface{}            `json:"certificate_id"`
-	Enabled        Bool                   `json:"enabled"`
-	Meta           map[string]interface{} `json:"meta"`
+	ID             int            `json:"id"`
+	CreatedOn      string         `json:"created_on"`
+	ModifiedOn     string         `json:"modified_on"`
+	OwnerUserID    int            `json:"owner_user_id"`
+	IncomingPort   int            `json:"incoming_port"`
+	ForwardingHost string         `json:"forwarding_host"`
+	ForwardingPort int            `json:"forwarding_port"`
+	TCPForwarding  Bool           `json:"tcp_forwarding"`
+	UDPForwarding  Bool           `json:"udp_forwarding"`
+	CertificateID  any            `json:"certificate_id"`
+	Enabled        Bool           `json:"enabled"`
+	Meta           map[string]any `json:"meta"`
 }
 
 func (c *Client) ListStreams(ctx context.Context) ([]Stream, error) {
@@ -44,7 +44,7 @@ func (c *Client) GetStream(ctx context.Context, id int) (*Stream, error) {
 	return &stream, nil
 }
 
-func (c *Client) CreateStream(ctx context.Context, body interface{}) (*Stream, error) {
+func (c *Client) CreateStream(ctx context.Context, body any) (*Stream, error) {
 	resp, err := c.Post(ctx, "/api/nginx/streams", body)
 	if err != nil {
 		return nil, err
@@ -56,7 +56,7 @@ func (c *Client) CreateStream(ctx context.Context, body interface{}) (*Stream, e
 	return &stream, nil
 }
 
-func (c *Client) UpdateStream(ctx context.Context, id int, body interface{}) (*Stream, error) {
+func (c *Client) UpdateStream(ctx context.Context, id int, body any) (*Stream, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/nginx/streams/%d", id), body)
 	if err != nil {
 		return nil, err

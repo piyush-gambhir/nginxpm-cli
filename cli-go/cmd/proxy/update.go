@@ -35,7 +35,7 @@ Examples:
 				return cmdutil.FlagErrorf("required flag --file (-f) not set")
 			}
 
-			var body interface{}
+			var body any
 			if err := cmdutil.UnmarshalInput(file, &body); err != nil {
 				return err
 			}

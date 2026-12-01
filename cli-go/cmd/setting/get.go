@@ -36,7 +36,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, setting, &output.TableDef{
 				Headers: []string{"ID", "VALUE"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					s := item.(*client.Setting)
 					return []string{
 						s.ID,

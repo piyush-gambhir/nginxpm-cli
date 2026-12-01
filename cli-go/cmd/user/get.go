@@ -42,7 +42,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, u, &output.TableDef{
 				Headers: []string{"ID", "NAME", "NICKNAME", "EMAIL", "ROLES", "DISABLED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					usr := item.(*client.User)
 					roles := strings.Join(usr.Roles, ", ")
 					disabled := "no"

@@ -45,7 +45,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, hosts, &output.TableDef{
 				Headers: []string{"ID", "DOMAINS", "FORWARD", "SSL", "ENABLED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					h := item.(client.ProxyHost)
 					domains := strings.Join(h.DomainNames, ", ")
 					forward := fmt.Sprintf("%s://%s:%d", h.ForwardScheme, h.ForwardHost, h.ForwardPort)

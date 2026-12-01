@@ -51,7 +51,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, outputFmt, status, &output.TableDef{
 				Headers: []string{"Status", "Version", "Setup"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					s := item.(*client.Status)
 					return []string{
 						s.Status,

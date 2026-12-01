@@ -42,7 +42,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, entry, &output.TableDef{
 				Headers: []string{"ID", "DATE", "USER ID", "ACTION", "OBJECT TYPE", "OBJECT ID"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					e := item.(*client.AuditEntry)
 					return []string{
 						fmt.Sprintf("%d", e.ID),

@@ -6,14 +6,14 @@ import (
 )
 
 type AuditEntry struct {
-	ID         int                    `json:"id"`
-	CreatedOn  string                 `json:"created_on"`
-	ModifiedOn string                 `json:"modified_on"`
-	UserID     int                    `json:"user_id"`
-	ObjectType string                 `json:"object_type"`
-	ObjectID   int                    `json:"object_id"`
-	Action     string                 `json:"action"`
-	Meta       map[string]interface{} `json:"meta"`
+	ID         int            `json:"id"`
+	CreatedOn  string         `json:"created_on"`
+	ModifiedOn string         `json:"modified_on"`
+	UserID     int            `json:"user_id"`
+	ObjectType string         `json:"object_type"`
+	ObjectID   int            `json:"object_id"`
+	Action     string         `json:"action"`
+	Meta       map[string]any `json:"meta"`
 }
 
 func (c *Client) ListAuditLog(ctx context.Context) ([]AuditEntry, error) {

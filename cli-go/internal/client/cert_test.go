@@ -22,7 +22,7 @@ func TestCertificateIssuanceOutlivesTheDefaultTimeout(t *testing.T) {
 	c := NewClientWithToken(srv.URL, false)
 	c.HTTPClient.Timeout = 50 * time.Millisecond
 
-	cert, err := c.CreateCertificate(context.Background(), map[string]interface{}{"provider": "letsencrypt"})
+	cert, err := c.CreateCertificate(context.Background(), map[string]any{"provider": "letsencrypt"})
 	if err != nil || cert.ID != 7 {
 		t.Fatalf("create: %v %+v", err, cert)
 	}
@@ -48,7 +48,7 @@ func TestTestHTTPUsesTheLongerTimeout(t *testing.T) {
 	c := NewClientWithToken(srv.URL, false)
 	c.HTTPClient.Timeout = 50 * time.Millisecond
 
-	got, err := c.TestHTTP(context.Background(), map[string]interface{}{"domains": []string{"example.com"}})
+	got, err := c.TestHTTP(context.Background(), map[string]any{"domains": []string{"example.com"}})
 	if err != nil || got["example.com"] != "ok" {
 		t.Fatalf("test-http: %v %v", err, got)
 	}

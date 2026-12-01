@@ -43,7 +43,7 @@ Examples:
 
 			return output.Print(f.IOStreams.Out, f.Resolved.Output, host, &output.TableDef{
 				Headers: []string{"ID", "DOMAINS", "FORWARD TO", "HTTP CODE", "PRESERVE PATH", "SSL", "ENABLED"},
-				RowFunc: func(item interface{}) []string {
+				RowFunc: func(item any) []string {
 					h := item.(*client.RedirectHost)
 					domains := strings.Join(h.DomainNames, ", ")
 					forwardTo := fmt.Sprintf("%s://%s", h.ForwardScheme, h.ForwardDomainName)

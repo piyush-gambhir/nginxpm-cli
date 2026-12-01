@@ -12,15 +12,15 @@ const certbotTimeout = 15 * time.Minute
 const testHTTPTimeout = 65 * time.Second
 
 type Certificate struct {
-	ID          int                    `json:"id"`
-	CreatedOn   string                 `json:"created_on"`
-	ModifiedOn  string                 `json:"modified_on"`
-	OwnerUserID int                    `json:"owner_user_id"`
-	Provider    string                 `json:"provider"`
-	NiceName    string                 `json:"nice_name"`
-	DomainNames []string               `json:"domain_names"`
-	ExpiresOn   string                 `json:"expires_on"`
-	Meta        map[string]interface{} `json:"meta"`
+	ID          int            `json:"id"`
+	CreatedOn   string         `json:"created_on"`
+	ModifiedOn  string         `json:"modified_on"`
+	OwnerUserID int            `json:"owner_user_id"`
+	Provider    string         `json:"provider"`
+	NiceName    string         `json:"nice_name"`
+	DomainNames []string       `json:"domain_names"`
+	ExpiresOn   string         `json:"expires_on"`
+	Meta        map[string]any `json:"meta"`
 }
 
 func (c *Client) ListCertificates(ctx context.Context) ([]Certificate, error) {
@@ -47,7 +47,7 @@ func (c *Client) GetCertificate(ctx context.Context, id int) (*Certificate, erro
 	return &cert, nil
 }
 
-func (c *Client) CreateCertificate(ctx context.Context, body interface{}) (*Certificate, error) {
+func (c *Client) CreateCertificate(ctx context.Context, body any) (*Certificate, error) {
 	resp, err := c.withTimeout(certbotTimeout).Post(ctx, "/api/nginx/certificates", body)
 	if err != nil {
 		return nil, err
@@ -87,7 +87,7 @@ func (c *Client) ListDNSProviders(ctx context.Context) (json.RawMessage, error) 
 	return providers, nil
 }
 
-func (c *Client) TestHTTP(ctx context.Context, body interface{}) (map[string]string, error) {
+func (c *Client) TestHTTP(ctx context.Context, body any) (map[string]string, error) {
 	resp, err := c.withTimeout(testHTTPTimeout).Post(ctx, "/api/nginx/certificates/test-http", body)
 	if err != nil {
 		return nil, err

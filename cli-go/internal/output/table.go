@@ -10,7 +10,7 @@ import (
 
 type TableFormatter struct{}
 
-func (f *TableFormatter) Format(w io.Writer, data interface{}, tableDef *TableDef) error {
+func (f *TableFormatter) Format(w io.Writer, data any, tableDef *TableDef) error {
 	if tableDef == nil {
 		return (&JSONFormatter{}).Format(w, data, nil)
 	}
@@ -24,7 +24,7 @@ func (f *TableFormatter) Format(w io.Writer, data interface{}, tableDef *TableDe
 	fmt.Fprintln(tw, strings.Join(headers, "\t"))
 
 	val := reflect.ValueOf(data)
-	if val.Kind() == reflect.Ptr {
+	if val.Kind() == reflect.Pointer {
 		val = val.Elem()
 	}
 
@@ -43,6 +43,6 @@ func (f *TableFormatter) Format(w io.Writer, data interface{}, tableDef *TableDe
 	return tw.Flush()
 }
 
-func PrintMessage(w io.Writer, format string, args ...interface{}) {
+func PrintMessage(w io.Writer, format string, args ...any) {
 	fmt.Fprintf(w, format+"\n", args...)
 }

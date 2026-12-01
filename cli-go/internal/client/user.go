@@ -43,7 +43,7 @@ func (c *Client) GetUser(ctx context.Context, id string) (*User, error) {
 	return &user, nil
 }
 
-func (c *Client) CreateUser(ctx context.Context, body interface{}) (*User, error) {
+func (c *Client) CreateUser(ctx context.Context, body any) (*User, error) {
 	resp, err := c.Post(ctx, "/api/users", body)
 	if err != nil {
 		return nil, err
@@ -55,7 +55,7 @@ func (c *Client) CreateUser(ctx context.Context, body interface{}) (*User, error
 	return &user, nil
 }
 
-func (c *Client) UpdateUser(ctx context.Context, id int, body interface{}) (*User, error) {
+func (c *Client) UpdateUser(ctx context.Context, id int, body any) (*User, error) {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/users/%d", id), body)
 	if err != nil {
 		return nil, err
@@ -75,7 +75,7 @@ func (c *Client) DeleteUser(ctx context.Context, id int) error {
 	return resp.Error()
 }
 
-func (c *Client) SetUserPermissions(ctx context.Context, id int, body interface{}) error {
+func (c *Client) SetUserPermissions(ctx context.Context, id int, body any) error {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/users/%d/permissions", id), body)
 	if err != nil {
 		return err
@@ -83,7 +83,7 @@ func (c *Client) SetUserPermissions(ctx context.Context, id int, body interface{
 	return resp.Error()
 }
 
-func (c *Client) ChangePassword(ctx context.Context, id int, body interface{}) error {
+func (c *Client) ChangePassword(ctx context.Context, id int, body any) error {
 	resp, err := c.Put(ctx, fmt.Sprintf("/api/users/%d/auth", id), body)
 	if err != nil {
 		return err
