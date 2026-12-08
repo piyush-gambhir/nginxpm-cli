@@ -120,7 +120,7 @@ func privateServer(t *testing.T) string {
 func TestReportBugFilesScrubbedIssueWithLastFailure(t *testing.T) {
 	bin, log := fakeGH(t, `[]`)
 	cfg := t.TempDir()
-	// a failing command with private values (the typed email comes back as <value>)
+	// a failing command with private values
 	_, stderr, err := runReport(t, bin, cfg, "--url", privateServer(t), "--email", "bob@acme.com", "--password", "hunter2secret", "proxy", "get", "17")
 	if err == nil || !strings.Contains(stderr, "shop.acme.fr") {
 		t.Fatalf("expected proxy get to fail with the server's error, got %v %q", err, stderr)
@@ -137,7 +137,7 @@ func TestReportBugFilesScrubbedIssueWithLastFailure(t *testing.T) {
 	c := string(calls)
 	for _, want := range []string{"issue create -R piyush-gambhir/nginxpm-cli --title [nginxpm] proxy get fails for <email>",
 		"--label agent-report", "nginxpm --url <value> --email <value> --password <value> proxy get <value>",
-		"### Error", "<host> is already in use by <value>", "while editing <host>"} {
+		"### Error", "<host> is already in use by <email>", "while editing <host>"} {
 		if !strings.Contains(c, want) {
 			t.Errorf("gh calls lack %q:\n%s", want, c)
 		}
