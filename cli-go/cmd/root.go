@@ -49,7 +49,13 @@ func Execute() error {
 			update.RemoveLeftoverBinary(goos, exe)
 		}
 	}
-	return newRootCmd().Execute()
+	root := newRootCmd()
+	defer exitOnPanic(root)
+	if err := root.Execute(); err != nil {
+		recordFailure(root, os.Args[1:], err)
+		return err
+	}
+	return nil
 }
 
 func loadAndResolveConfig(cmd *cobra.Command) (*config.ResolvedConfig, *config.Config, error) {
@@ -187,6 +193,14 @@ Claude Code skill: https://github.com/piyush-gambhir/nginxpm-cli/blob/main/nginx
 			if cmd.Parent() != nil && cmd.Parent().Name() == "config" {
 				return nil
 			}
+			if cmd.Annotations["no-client"] == "true" {
+				// needs no login and no valid config (report-bug)
+				OutputFormat = flagOutput
+				if resolved, _, err := loadAndResolveConfig(cmd); err == nil {
+					OutputFormat = resolved.Output
+				}
+				return nil
+			}
 
 			resolved, cfg, err := loadAndResolveConfig(cmd)
 			if err != nil {
@@ -243,6 +257,7 @@ Claude Code skill: https://github.com/piyush-gambhir/nginxpm-cli/blob/main/nginx
 	rootCmd.PersistentFlags().BoolVarP(&flagQuiet, "quiet", "q", false, "Suppress informational output")
 	rootCmd.PersistentFlags().BoolVarP(&flagVerbose, "verbose", "v", false, "Enable verbose HTTP logging")
 
+	rootCmd.AddCommand(newReportBugCmd(f))
 	rootCmd.AddCommand(newVersionCmd())
 	rootCmd.AddCommand(newUpdateCmd())
 	rootCmd.AddCommand(newLoginCmd(f))

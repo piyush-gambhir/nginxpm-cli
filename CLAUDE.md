@@ -1,14 +1,27 @@
 # Nginx Proxy Manager CLI - Agent Guide
 
-> **Contributors:** When you add or change commands, flags, auth, or output, update this file in the same PR as the code. Keep `SKILL.md` aligned if the CLI's described scope changes.
+> **Contributors:** When you add or change commands, flags, auth, or output, update this file in the same PR as the code. Keep `nginxpm/SKILL.md` and `nginxpm/references/commands.md` aligned.
 
 ## Quick Reference
 
 - **Binary:** `nginxpm`
 - **Config file:** `~/.config/nginxpm-cli/config.yaml`
-- **Env vars:** `NGINXPM_URL`, `NGINXPM_EMAIL`, `NGINXPM_PASSWORD`, `NGINXPM_INSECURE`
+- **Env vars:** `NGINXPM_URL`, `NGINXPM_EMAIL`, `NGINXPM_PASSWORD`, `NGINXPM_INSECURE`, `NGINXPM_READ_ONLY`, `NGINXPM_NO_INPUT`, `NGINXPM_QUIET`, `NGINXPM_VERBOSE`
 - **Auth method:** Email/password -> JWT token
 - **Config priority:** CLI flags > environment variables > profile config > defaults
+- **Docs:** how to use it: `nginxpm/SKILL.md`; all commands: `nginxpm/references/commands.md`; LLM manual: `docs/llms.txt`; auth: `docs/CREDENTIALS.md`; security: `SECURITY.md`
+
+## Bug reports from agents
+
+`nginxpm report-bug` (`cli-go/cmd/report.go`, `cli-go/internal/report`) files scrubbed GitHub issues labeled
+`agent-report` on `piyush-gambhir/nginxpm-cli` (through `gh`, or a prefilled link without it). `Execute`
+records every failed command (masked: command words and flag names only) and panic for it in
+`last-failure.json` in the config directory. It needs no login (`no-client` annotation, handled in
+`PersistentPreRunE`) and is not a write, so `--read-only` allows it. `internal/report` is dependency-free and
+shared verbatim with the sibling CLIs; keep the copies in sync. `cmd/report.go` additionally replaces domain
+names of any TLD (`report.Scrub` only knows common ones), since hosts are the user's domains.
+`AllowedHosts` is only `github.com`: NPM is self-hosted. Triage with
+`gh issue list -R piyush-gambhir/nginxpm-cli --label agent-report`.
 
 ## Setup
 
@@ -264,7 +277,8 @@ nginxpm config use-profile staging
 - List subcommands often have an `ls` alias (e.g., `nginxpm proxy ls`, `nginxpm cert ls`).
 - The `user current` command has aliases: `me`, `whoami`.
 - The `status` command does not require authentication -- useful for checking server availability.
-- Use `nginxpm config view` to check current connection settings and confirm which profile is active.
+- Use `nginxpm config list-profiles` (or `nginxpm config view`, passwords masked) to confirm which profile is active.
+- If the CLI itself misbehaves, file a scrubbed report: `nginxpm report-bug -t "what broke" -d "what you ran, expected, got"`.
 - The `cert dns-providers` output is always JSON regardless of `--output` setting.
 - The new-version notice (stderr, at most once a day) only appears in an interactive terminal: never when stderr is piped, when `CI` is set, or with `--quiet`. Turn it off with `NGINXPM_NO_UPDATE_NOTIFIER=1` or `NO_UPDATE_NOTIFIER=1`.
 - `nginxpm update --check -o json` returns `current_version`, `latest_version`, `update_available`, `release_url`, and `install_method` (`self`, or `go` for a source build in a Go bin directory). Installing without a terminal needs `--yes`; `--read-only` blocks it.
@@ -281,6 +295,7 @@ nginxpm config use-profile staging
 | `nginxpm update` | Install the latest release on macOS, Linux, or Windows (`--check` only checks, `-o json` supported; `--yes` skips the prompt) |
 | `nginxpm commands resolve -- <arguments>` | Resolve arguments offline as JSON without executing them |
 | `nginxpm completion` | Generate shell completion scripts (bash, zsh, fish, powershell) |
+| `nginxpm report-bug` | Report a CLI bug as a scrubbed GitHub issue (-t, -d, --last, --no-last, --dry-run; aliases `bug`, `report`) |
 
 ### `nginxpm config` -- Manage CLI configuration
 
@@ -399,6 +414,7 @@ nginxpm config use-profile staging
 | `--email <email>` | Email for authentication override |
 | `-p, --password <pass>` | Password for authentication override |
 | `-k, --insecure` | Skip TLS certificate verification |
+| `--read-only` | Block every server-mutating command (agent safety mode) |
 | `--no-input` | Disable all interactive prompts (for CI/agent use) |
 | `-q, --quiet` | Suppress informational output |
 | `-v, --verbose` | Enable verbose HTTP logging |

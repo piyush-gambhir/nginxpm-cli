@@ -16,7 +16,7 @@ Use `nginxpm commands resolve -- <arguments>` to inspect the parsed command, eff
 - Multiple output formats -- table, JSON, YAML (`-o json`)
 - Profile management -- multiple NPM instances with `--profile`
 - Update notices -- in an interactive terminal, a once-a-day check says when a new release is out; `nginxpm update` installs it on macOS, Linux, and Windows
-- Agent-friendly -- comprehensive help text, structured output for LLM coding agents (`CLAUDE.md` guide, `SKILL.md` for Cursor-style skills)
+- Agent-friendly -- comprehensive help text, structured output for LLM coding agents (`CLAUDE.md` guide, [`nginxpm/SKILL.md`](nginxpm/SKILL.md) agent skill)
 - Cross-platform -- macOS, Linux, Windows (amd64 and arm64)
 
 ## Installation
@@ -162,6 +162,8 @@ nginxpm proxy list --profile staging
 | `nginxpm version` | Print CLI version | |
 | `nginxpm update` | Update to the latest release (`--check` only checks) | |
 | `nginxpm completion` | Generate shell completions | |
+| `nginxpm commands resolve -- <args>` | Offline: what a command line would run and whether it writes (JSON) | |
+| `nginxpm report-bug` | Report a CLI bug as a scrubbed GitHub issue | `bug`, `report` |
 
 ## Proxy Hosts
 
@@ -326,6 +328,17 @@ These flags are available on every command:
 | `--no-input` | Disable all interactive prompts (for CI/agent use) |
 | `--quiet`, `-q` | Suppress informational output |
 | `--verbose`, `-v` | Enable verbose HTTP logging |
+
+## For agents and scripts
+
+- `-o json` / `-o yaml` on every list/get command; data on stdout, messages on stderr; errors as
+  `{"error": ..., "status_code": N}` JSON under `-o json`, exit code 1.
+- `--read-only` (or `NGINXPM_READ_ONLY=true`, or `read_only: true` in the profile) blocks every write before a request is sent.
+- `--no-input` never prompts; destructive commands need `--confirm`.
+- `nginxpm commands resolve -- <args>` says whether a command line would read or write, without running it.
+- `nginxpm report-bug -t "what broke"` files a scrubbed GitHub issue (with the last failed command
+  attached) so agents can report CLI bugs as they hit them.
+- Agent skill: [nginxpm/SKILL.md](nginxpm/SKILL.md). LLM manual: [docs/llms.txt](docs/llms.txt). Security: [SECURITY.md](SECURITY.md).
 
 ## File Input Format
 
