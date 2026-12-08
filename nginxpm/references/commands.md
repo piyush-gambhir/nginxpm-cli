@@ -12,7 +12,7 @@ Quick reference of all commands. For full details, see `CLAUDE.md` or run `nginx
 | `nginxpm update` | Install the latest release on macOS, Linux, or Windows (`--check` only checks, supports `-o json`; `--yes` skips the prompt) |
 | `nginxpm completion` | Generate shell completion scripts |
 | `nginxpm commands resolve -- <args>` | Offline: print the command, effect and flags the arguments would run (JSON), without running it |
-| `nginxpm report-bug` | Report a CLI bug as a scrubbed GitHub issue (`-t` title, `-d` description, `--last`, `--no-last`, `--dry-run`; aliases `bug`, `report`); no login needed, allowed under `--read-only` |
+| `nginxpm report-bug` | Report a CLI bug as a scrubbed GitHub issue (`-t` title, `-d` description, `--last`, `--no-last`, `--dry-run`; aliases `bug`, `report`); no login needed, allowed under `--read-only`; reports are public; `NO_BUG_REPORTS=1` or `NGINXPM_NO_BUG_REPORTS=1` turns it off |
 
 ## `nginxpm config` -- Manage CLI configuration
 

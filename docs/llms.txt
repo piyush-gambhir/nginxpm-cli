@@ -126,6 +126,7 @@ For each of URL / email / password / insecure, the first non-empty source wins:
 | `NGINXPM_QUIET` | Suppress informational output when set to `true` or `1` |
 | `NGINXPM_VERBOSE` | Enable verbose HTTP logging to stderr when set to `true` or `1` |
 | `NGINXPM_NO_UPDATE_NOTIFIER` | Turn off the new-version notice when set to any value (`NO_UPDATE_NOTIFIER` and `CI` also turn it off) |
+| `NGINXPM_NO_BUG_REPORTS` | Turn off `report-bug` and the recording of failed commands when `1`/`true` (`NO_BUG_REPORTS` works too) |
 
 The `status` command needs only a URL (no email/password); `login` and `status` perform their own auth handling.
 
@@ -502,12 +503,17 @@ nginxpm completion powershell | Out-String | Invoke-Expression
 `nginxpm report-bug -t "<what broke>" -d "<what you ran, expected, got>"` files a GitHub issue on
 piyush-gambhir/nginxpm-cli (label `agent-report`) through `gh`, or prints a prefilled link without it.
 The last failed command (within 15 minutes; `--last` for older, `--no-last` for none) and its error are
-attached. Everything is scrubbed first: the command keeps only command words and flag names; tokens,
-emails, URLs, domain names, hosts, IPs, ids and quoted text are removed. The report includes the CLI
-version, OS and auth method (`password`), never the server URL or account. An open report with the
-same title gets a comment instead. Limit: 5 a day. `--dry-run` shows the report without filing. `-o json`
+attached. Everything is scrubbed first: the command keeps only command words and flag names; the values
+typed on it are also removed from the error, as are tokens, emails, URLs, domain names, hosts, IPs, ids,
+numbers of 6+ digits, names after words like "user" or "app", bracketed and quoted text, and non-English
+words. The report includes the CLI version, OS and auth method (`password`), never the server URL or
+account. Reports are public: keep domains, server URLs, upstream addresses, names and ids out of the title
+and description. An open report with the same title gets a comment instead. Limit: 5 a day. `--dry-run` shows the report without filing. `-o json`
 prints `action` (`created`, `commented`, `link`), `url` and `title`. Use it for CLI bugs, not for
 connection, login, permission, invalid body or NPM server (5xx, Let's Encrypt) errors.
+
+Turn reporting off with `NO_BUG_REPORTS=1` (every CLI that has report-bug) or `NGINXPM_NO_BUG_REPORTS=1`:
+no failure is recorded and `report-bug` refuses to file.
 
 ## Output formats
 

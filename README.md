@@ -142,6 +142,7 @@ nginxpm proxy list --profile staging
 | `NGINXPM_QUIET` | Suppress informational output |
 | `NGINXPM_VERBOSE` | Enable verbose HTTP logging |
 | `NGINXPM_NO_UPDATE_NOTIFIER` | Turn off the new-version notice (any value; `NO_UPDATE_NOTIFIER` also works) |
+| `NGINXPM_NO_BUG_REPORTS` | Turn off `report-bug` and the recording of failed commands (`1`/`true`; `NO_BUG_REPORTS` also works) |
 
 ## Commands
 
@@ -336,8 +337,9 @@ These flags are available on every command:
 - `--read-only` (or `NGINXPM_READ_ONLY=true`, or `read_only: true` in the profile) blocks every write before a request is sent.
 - `--no-input` never prompts; destructive commands need `--confirm`.
 - `nginxpm commands resolve -- <args>` says whether a command line would read or write, without running it.
-- `nginxpm report-bug -t "what broke"` files a scrubbed GitHub issue (with the last failed command
-  attached) so agents can report CLI bugs as they hit them.
+- `nginxpm report-bug -t "what broke"` files a scrubbed, public GitHub issue (with the last failed command
+  attached) so agents can report CLI bugs as they hit them. Preview with `--dry-run`; turn it off with
+  `NO_BUG_REPORTS=1` (all CLIs) or `NGINXPM_NO_BUG_REPORTS=1`.
 - Agent skill: [nginxpm/SKILL.md](nginxpm/SKILL.md). LLM manual: [docs/llms.txt](docs/llms.txt). Security: [SECURITY.md](SECURITY.md).
 
 ## File Input Format

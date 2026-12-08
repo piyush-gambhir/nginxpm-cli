@@ -18,5 +18,6 @@ public issue. You'll get a reply within a week.
   use it only for self-signed test servers.
 - `nginxpm update` verifies the SHA-256 checksum of the downloaded release before installing it.
 - `nginxpm report-bug` files only the command's words and flag names (every value is replaced) and
-  removes tokens, emails, URLs, domain names, hosts, IPs, ids and quoted text from error text before
-  filing.
+  removes the typed values, tokens, emails, URLs, domain names, hosts, IPs, ids, names and quoted text
+  from error text before filing. Reports are public GitHub issues. `NO_BUG_REPORTS=1` or
+  `NGINXPM_NO_BUG_REPORTS=1` turns reporting off: nothing is recorded and nothing is filed.

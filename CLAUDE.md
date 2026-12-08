@@ -6,7 +6,7 @@
 
 - **Binary:** `nginxpm`
 - **Config file:** `~/.config/nginxpm-cli/config.yaml`
-- **Env vars:** `NGINXPM_URL`, `NGINXPM_EMAIL`, `NGINXPM_PASSWORD`, `NGINXPM_INSECURE`, `NGINXPM_READ_ONLY`, `NGINXPM_NO_INPUT`, `NGINXPM_QUIET`, `NGINXPM_VERBOSE`
+- **Env vars:** `NGINXPM_URL`, `NGINXPM_EMAIL`, `NGINXPM_PASSWORD`, `NGINXPM_INSECURE`, `NGINXPM_READ_ONLY`, `NGINXPM_NO_INPUT`, `NGINXPM_QUIET`, `NGINXPM_VERBOSE`, `NGINXPM_NO_BUG_REPORTS` (or `NO_BUG_REPORTS`) turns off `report-bug`
 - **Auth method:** Email/password -> JWT token
 - **Config priority:** CLI flags > environment variables > profile config > defaults
 - **Docs:** how to use it: `nginxpm/SKILL.md`; all commands: `nginxpm/references/commands.md`; LLM manual: `docs/llms.txt`; auth: `docs/CREDENTIALS.md`; security: `SECURITY.md`
@@ -15,10 +15,13 @@
 
 `nginxpm report-bug` (`cli-go/cmd/report.go`, `cli-go/internal/report`) files scrubbed GitHub issues labeled
 `agent-report` on `piyush-gambhir/nginxpm-cli` (through `gh`, or a prefilled link without it). `Execute`
-records every failed command (masked: command words and flag names only) and panic for it in
-`last-failure.json` in the config directory. It needs no login (`no-client` annotation, handled in
-`PersistentPreRunE`) and is not a write, so `--read-only` allows it. `internal/report` is dependency-free and
-shared verbatim with the sibling CLIs; keep the copies in sync. `cmd/report.go` additionally replaces domain
+records every failed command (masked: command words and flag names only, with its typed values removed from
+the error via `MaskArgsValues` and `Config.Values`) and panic for it in `last-failure.json` in the config
+directory. `NO_BUG_REPORTS` or `NGINXPM_NO_BUG_REPORTS` turns all of it off (`report.Disabled`; the crash
+hint is hidden too). Reports are public, so scrubbing errs toward removing too much. It needs no login
+(`no-client` annotation, handled in `PersistentPreRunE`) and is not a write, so `--read-only` allows it.
+`internal/report` is dependency-free and copied verbatim from linear-cli, which holds the reference copy;
+change it there first and keep the copies in sync. `cmd/report.go` additionally replaces domain
 names of any TLD (`report.Scrub` only knows common ones), since hosts are the user's domains.
 `AllowedHosts` is only `github.com`: NPM is self-hosted. Triage with
 `gh issue list -R piyush-gambhir/nginxpm-cli --label agent-report`.
@@ -278,7 +281,7 @@ nginxpm config use-profile staging
 - The `user current` command has aliases: `me`, `whoami`.
 - The `status` command does not require authentication -- useful for checking server availability.
 - Use `nginxpm config list-profiles` (or `nginxpm config view`, passwords masked) to confirm which profile is active.
-- If the CLI itself misbehaves, file a scrubbed report: `nginxpm report-bug -t "what broke" -d "what you ran, expected, got"`.
+- If the CLI itself misbehaves, file a scrubbed report: `nginxpm report-bug -t "what broke" -d "what you ran, expected, got"`. Reports are public: describe the behavior, never the data (no domains, names or ids). If reporting is turned off (`NO_BUG_REPORTS` or `NGINXPM_NO_BUG_REPORTS`), don't report.
 - The `cert dns-providers` output is always JSON regardless of `--output` setting.
 - The new-version notice (stderr, at most once a day) only appears in an interactive terminal: never when stderr is piped, when `CI` is set, or with `--quiet`. Turn it off with `NGINXPM_NO_UPDATE_NOTIFIER=1` or `NO_UPDATE_NOTIFIER=1`.
 - `nginxpm update --check -o json` returns `current_version`, `latest_version`, `update_available`, `release_url`, and `install_method` (`self`, or `go` for a source build in a Go bin directory). Installing without a terminal needs `--yes`; `--read-only` blocks it.

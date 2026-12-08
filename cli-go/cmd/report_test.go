@@ -120,7 +120,7 @@ func privateServer(t *testing.T) string {
 func TestReportBugFilesScrubbedIssueWithLastFailure(t *testing.T) {
 	bin, log := fakeGH(t, `[]`)
 	cfg := t.TempDir()
-	// a failing command with private values
+	// a failing command with private values (the typed email comes back as <value>)
 	_, stderr, err := runReport(t, bin, cfg, "--url", privateServer(t), "--email", "bob@acme.com", "--password", "hunter2secret", "proxy", "get", "17")
 	if err == nil || !strings.Contains(stderr, "shop.acme.fr") {
 		t.Fatalf("expected proxy get to fail with the server's error, got %v %q", err, stderr)
@@ -137,7 +137,7 @@ func TestReportBugFilesScrubbedIssueWithLastFailure(t *testing.T) {
 	c := string(calls)
 	for _, want := range []string{"issue create -R piyush-gambhir/nginxpm-cli --title [nginxpm] proxy get fails for <email>",
 		"--label agent-report", "nginxpm --url <value> --email <value> --password <value> proxy get <value>",
-		"### Error", "<host> is already in use by <email>", "while editing <host>"} {
+		"### Error", "<host> is already in use by <value>", "while editing <host>"} {
 		if !strings.Contains(c, want) {
 			t.Errorf("gh calls lack %q:\n%s", want, c)
 		}
@@ -200,5 +200,29 @@ func TestReportBugNeedsNoLoginAndRunsUnderReadOnly(t *testing.T) {
 	out, err = cmd.Output()
 	if err != nil || !strings.Contains(string(out), "- auth: password") || strings.Contains(string(out), "hunter2") || strings.Contains(string(out), "acme") {
 		t.Fatalf("%v %q", err, out)
+	}
+}
+
+func TestReportBugOffSwitch(t *testing.T) {
+	bin, log := fakeGH(t, `[]`)
+	cfg := t.TempDir()
+	run := func(args ...string) (string, error) {
+		cmd := exec.Command(testBinary(t), args...)
+		cmd.Env = cleanEnv("PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"), "XDG_CONFIG_HOME="+cfg, "NGINXPM_NO_BUG_REPORTS=1")
+		out, err := cmd.CombinedOutput()
+		return string(out), err
+	}
+	if out, err := run("--url", privateServer(t), "--email", "bob@acme.com", "--password", "hunter2secret", "proxy", "get", "17"); err == nil {
+		t.Fatalf("expected proxy get to fail, got %q", out)
+	}
+	if _, err := os.Stat(filepath.Join(cfg, "nginxpm-cli", "last-failure.json")); err == nil {
+		t.Fatal("a failure was recorded with NGINXPM_NO_BUG_REPORTS=1")
+	}
+	out, err := run("report-bug", "-t", "something broke")
+	if err == nil || !strings.Contains(out, "NGINXPM_NO_BUG_REPORTS") {
+		t.Fatalf("report-bug while off: %v %q", err, out)
+	}
+	if calls, _ := os.ReadFile(log); len(calls) != 0 {
+		t.Fatalf("gh was called while reporting is off: %s", calls)
 	}
 }

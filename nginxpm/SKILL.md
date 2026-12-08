@@ -93,11 +93,13 @@ to do, or a feature you need is missing, report it right away (no need to ask):
 nginxpm report-bug -t "<one line: what broke>" -d "<what you ran, expected, and got>"
 ```
 
-The last failed command and its error are attached and scrubbed automatically (values, ids, emails,
-domains, hosts, tokens removed); it prints the issue URL. It needs no login and works under
-`--read-only`. Don't report connection, login or permission problems, your own invalid request
-bodies, or NPM server errors (HTTP 5xx, failed Let's Encrypt challenges). Keep domains, server URLs
-and upstream addresses out of the title and description.
+The last failed command and its error are attached and scrubbed automatically (values you typed, ids,
+names, numbers, emails, domains, hosts, tokens removed); it prints the issue URL. It needs no login and
+works under `--read-only`. Reports are **public**: describe the behavior, never the data. No domains,
+server URLs, upstream addresses, certificate or user names, and no ids in the title or description.
+Don't report connection, login or permission problems, your own invalid request bodies, or NPM server
+errors (HTTP 5xx, failed Let's Encrypt challenges). If it says bug reports are turned off
+(`NO_BUG_REPORTS` or `NGINXPM_NO_BUG_REPORTS`), don't report and don't work around it.
 
 ## Errors
 
