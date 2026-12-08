@@ -51,6 +51,8 @@ make fmt     # gofmt
 │   ├── version.go          # Version command
 │   ├── update.go           # Self-update command
 │   ├── completion.go       # Shell completion generation
+│   ├── resolve.go          # commands resolve (offline effect/flag resolution)
+│   ├── report.go           # report-bug, and the failure recorder used by Execute
 │   ├── config/             # CLI config management (view, set, use-profile, list-profiles)
 │   ├── proxy/              # Proxy host commands (list, get, create, update, delete, enable, disable)
 │   │   ├── proxy.go        # Parent command registration
@@ -102,6 +104,7 @@ make fmt     # gofmt
 │   │   ├── yaml.go         # YAML formatter
 │   │   └── errors.go       # Output error handling
 │   ├── build/              # Build version info (Version, Commit, Date)
+│   ├── report/             # Scrubbed bug reports (shared verbatim with the sibling CLIs)
 │   └── update/             # Release check, update notice, and installer
 ├── Makefile
 ├── .goreleaser.yaml
@@ -158,7 +161,8 @@ make fmt     # gofmt
    - Add a `Long` description with examples on the command
    - Update `README.md` if the feature is user-visible in overview / examples
    - Update `CLAUDE.md` with workflows, flags, and examples (especially `-o json` for agents)
-   - Update `nginxpm/SKILL.md` if you change the CLI's scope or anything called out in the skill's description
+   - Update `nginxpm/SKILL.md` if you change the CLI's scope or anything the skill shows, and `nginxpm/references/commands.md`
+   - Update `docs/llms.txt` (CI's `scripts/check-llms.sh` fails if a top-level command is missing)
    - Update `docs/` (e.g. `docs/CREDENTIALS.md`) if auth, env vars, or config paths change
 
 ## Documentation and agent materials
@@ -225,9 +229,10 @@ This triggers the release workflow to:
 
 ## Reporting Issues
 
-- Use GitHub Issues
-- Include: CLI version (`nginxpm version`), OS/arch, command that failed, error output
+- Quickest: `nginxpm report-bug -t "what broke"` files a scrubbed issue with the last failed command attached
+- Or use GitHub Issues and include: CLI version (`nginxpm version`), OS/arch, command that failed, error output
 - For feature requests, describe the use case
+- Security problems: report privately, see [SECURITY.md](SECURITY.md)
 
 ## License
 

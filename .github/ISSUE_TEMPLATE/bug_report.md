@@ -4,6 +4,9 @@ about: Report a bug or unexpected behavior
 labels: bug
 ---
 
+<!-- Quickest: run `nginxpm report-bug -t "what broke"`. It attaches the last failed
+command and error with private values removed, and files this for you. -->
+
 ## Describe the bug
 
 A clear and concise description of what the bug is.
@@ -31,4 +34,5 @@ What actually happened. Include the full error output if applicable.
 
 ## Additional context
 
-Any other context, config, or screenshots.
+Any other context or screenshots. Remove passwords, tokens, server URLs and private data
+(domain names, upstream addresses) first.

@@ -10,7 +10,7 @@
 - This is an **independent, unofficial tool**. It is **not affiliated with, endorsed by, or sponsored by** Nginx Proxy Manager or its maintainers. "Nginx Proxy Manager" is the name of the upstream project; this CLI is a third-party client.
 - Supported platforms: macOS, Linux, and Windows, on both `amd64` and `arm64`.
 - Distributed under the MIT license.
-- Agent notes: every command supports `--help`; use `-o json` for structured, machine-readable output. Use `--no-input` so destructive/interactive prompts never block automation. A `CLAUDE.md` guide and a `SKILL.md` (Cursor/agent skill) ship in the repo.
+- Agent notes: every command supports `--help`; use `-o json` for structured, machine-readable output. Use `--no-input` so destructive/interactive prompts never block automation. A `CLAUDE.md` guide and an agent skill (`nginxpm/SKILL.md`) ship in the repo. If the CLI itself misbehaves, `nginxpm report-bug` files a scrubbed bug report (see "Reporting bugs").
 
 This document is the complete reference. An LLM or agent should be able to drive `nginxpm` correctly using only what is below.
 
@@ -26,7 +26,7 @@ This document is the complete reference. An LLM or agent should be able to drive
 
 ## Skill (Claude Code / agents)
 
-A ready-made Claude Code skill ships in the repo: https://github.com/piyush-gambhir/nginxpm-cli/blob/main/nginxpm/SKILL.md . Point your agent at that file, or install it as a skill (copy it to `~/.claude/skills/nginxpm/SKILL.md`, or load it via your agent's skill mechanism) to teach an agent how to drive `nginxpm`.
+A ready-made Claude Code skill ships in the repo: https://github.com/piyush-gambhir/nginxpm-cli/blob/main/nginxpm/SKILL.md . Point your agent at that file, or install it as a skill (copy the `nginxpm/` directory, including `references/`, to `~/.claude/skills/nginxpm/`, or load it via your agent's skill mechanism) to teach an agent how to drive `nginxpm`.
 
 ## Install
 
@@ -126,6 +126,7 @@ For each of URL / email / password / insecure, the first non-empty source wins:
 | `NGINXPM_QUIET` | Suppress informational output when set to `true` or `1` |
 | `NGINXPM_VERBOSE` | Enable verbose HTTP logging to stderr when set to `true` or `1` |
 | `NGINXPM_NO_UPDATE_NOTIFIER` | Turn off the new-version notice when set to any value (`NO_UPDATE_NOTIFIER` and `CI` also turn it off) |
+| `NGINXPM_NO_BUG_REPORTS` | Turn off `report-bug` and the recording of failed commands when `1`/`true` (`NO_BUG_REPORTS` works too) |
 
 The `status` command needs only a URL (no email/password); `login` and `status` perform their own auth handling.
 
@@ -180,6 +181,7 @@ Top-level command map:
 | `version` | | Print CLI version/commit/build date | no |
 | `update` | | Self-update the CLI | no |
 | `commands` | | Offline command discovery | no |
+| `report-bug` | `bug`, `report` | Report a CLI bug (scrubbed GitHub issue) | no |
 | `completion` | | Generate shell completion scripts | no |
 
 Conventions used below: `<id>` is a positional numeric ID (NPM resource ID). List sub-commands accept the alias `ls`. Bodies for `create`/`update` come from `-f <file|->` as JSON or YAML. Deletes prompt for confirmation unless `--confirm` (or `--no-input`, which makes confirmation fail closed, supply `--confirm` to delete non-interactively).
@@ -457,6 +459,14 @@ Example:
 nginxpm status --url http://localhost:81 -o json
 ```
 
+### report-bug, report a bug in the CLI (no auth)
+
+```text
+nginxpm report-bug -t <title> [-d <description>] [--last|--no-last] [--dry-run]
+```
+
+Works without a login and under `--read-only`. See "Reporting bugs" below.
+
 ### version, print version info
 
 ```text
@@ -487,6 +497,23 @@ nginxpm completion zsh > "${fpath[1]}/_nginxpm"
 nginxpm completion fish | source
 nginxpm completion powershell | Out-String | Invoke-Expression
 ```
+
+## Reporting bugs
+
+`nginxpm report-bug -t "<what broke>" -d "<what you ran, expected, got>"` files a GitHub issue on
+piyush-gambhir/nginxpm-cli (label `agent-report`) through `gh`, or prints a prefilled link without it.
+The last failed command (within 15 minutes; `--last` for older, `--no-last` for none) and its error are
+attached. Everything is scrubbed first: the command keeps only command words and flag names; the values
+typed on it are also removed from the error, as are tokens, emails, URLs, domain names, hosts, IPs, ids,
+numbers of 6+ digits, names after words like "user" or "app", bracketed and quoted text, and non-English
+words. The report includes the CLI version, OS and auth method (`password`), never the server URL or
+account. Reports are public: keep domains, server URLs, upstream addresses, names and ids out of the title
+and description. An open report with the same title gets a comment instead. Limit: 5 a day. `--dry-run` shows the report without filing. `-o json`
+prints `action` (`created`, `commented`, `link`), `url` and `title`. Use it for CLI bugs, not for
+connection, login, permission, invalid body or NPM server (5xx, Let's Encrypt) errors.
+
+Turn reporting off with `NO_BUG_REPORTS=1` (every CLI that has report-bug) or `NGINXPM_NO_BUG_REPORTS=1`:
+no failure is recorded and `report-bug` refuses to file.
 
 ## Output formats
 

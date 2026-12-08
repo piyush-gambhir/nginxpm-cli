@@ -179,6 +179,7 @@ The file is created automatically by `nginxpm login`. Permissions are set to `06
 | `NGINXPM_QUIET` | Suppress informational output |
 | `NGINXPM_VERBOSE` | Enable verbose HTTP logging |
 | `NGINXPM_NO_UPDATE_NOTIFIER` | Turn off the new-version notice (any value) |
+| `NGINXPM_NO_BUG_REPORTS` / `NO_BUG_REPORTS` | Turn off `report-bug` and the recording of failed commands |
 
 ### CLI Flags
 
