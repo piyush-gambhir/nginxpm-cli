@@ -1,3 +1,4 @@
+import { agentSetup } from '@/lib/agent-setup';
 import { source } from '@/lib/source';
 import { llms } from 'fumadocs-core/source';
 import { site } from '@/lib/site';
@@ -10,7 +11,7 @@ export async function GET() {
   const [heading, ...sections] = absoluteLinks(await llms(source).index()).split('\n\n');
   const preamble =
     'nginxpm CLI is agent-ready and harness-agnostic: Claude Code, OpenAI Codex, Cursor, or any agent harness that can run shell commands can manage Nginx Proxy Manager hosts, streams, and certificates through structured JSON/YAML output, read-only mode, and no-input automation flags.';
-  const index = [heading, preamble, ...sections].join('\n\n');
+  const index = [heading, preamble, agentSetup, '## Docs', ...sections].join('\n\n');
   const related = getOtherSuiteProjects(site.repo)
     .map(({ name, href }) => `- [${name}](${href})`)
     .join('\n');

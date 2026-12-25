@@ -3,8 +3,7 @@ import { structuredDataDescription } from './site';
 /** The words on the home page. */
 export const home = {
   lede:
-    'Manage proxy hosts, certificates and access lists from the command line or a script.',
-  platforms: 'For macOS and Linux.',
+    'Your agent can put a service on a domain, renew a certificate and find out who changed what.',
   installNote: 'This gets the latest release and puts it on your machine.',
   structuredDescription: structuredDataDescription,
   keywords: [
@@ -15,6 +14,15 @@ export const home = {
     'terminal automation',
     'nginxpm automation',
   ],
+  agent: {
+    service: 'Nginx Proxy Manager',
+    skillPath: 'nginxpm/SKILL.md',
+    skillCommand: 'npx skills add piyush-gambhir/nginxpm-cli@nginxpm',
+    loginCommand: 'nginxpm login',
+    checkCommand: 'nginxpm user current -o json',
+    resolveCommand: 'nginxpm commands resolve -- proxy delete 4',
+    envPrefix: 'NGINXPM',
+  },
   coversIntro: 'Everything in the Nginx Proxy Manager admin page.',
   areas: [
     {
@@ -40,7 +48,7 @@ export const home = {
   ],
   steps: [
     {
-      title: 'Connect',
+      title: 'Sign in',
       body: 'Enter your server address, email and password.',
       command: 'nginxpm login',
     },
