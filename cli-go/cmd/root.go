@@ -133,7 +133,7 @@ func skipUpdateCheck(cmd *cobra.Command) bool {
 		top = top.Parent()
 	}
 	switch name := top.Name(); {
-	case name == "update", name == "version", name == "completion", name == "help", strings.HasPrefix(name, "__complete"):
+	case name == "update", name == "version", name == "completion", name == "help", name == "commands", strings.HasPrefix(name, "__complete"):
 		return true
 	}
 	if flagQuiet {

@@ -89,10 +89,12 @@ func CheckForUpdate(currentVersion, configDir string) *UpdateInfo {
 	if info, fresh := CachedResult(currentVersion, configDir); fresh {
 		return info
 	}
-	modifyCache(configDir, true, func(entry *cacheEntry) bool {
+	if err := modifyCache(configDir, true, func(entry *cacheEntry) bool {
 		entry.LastChecked = now().UTC().Format(time.RFC3339)
 		return true
-	})
+	}); err != nil {
+		return nil
+	}
 	latest, err := fetchLatest(BackgroundTimeout)
 	recordCheck(configDir, latest, err)
 	return newInfo(currentVersion, latest)
@@ -251,18 +253,20 @@ func tagFromLocation(location string) (string, error) {
 	return trimV(tag), nil
 }
 
-func modifyCache(configDir string, wait bool, fn func(*cacheEntry) bool) {
+func modifyCache(configDir string, wait bool, fn func(*cacheEntry) bool) error {
 	if err := os.MkdirAll(configDir, 0o700); err != nil {
-		return
+		return err
 	}
 	path := filepath.Join(configDir, cacheFileName)
 	lock := flock.New(path + ".lock")
 	if wait {
 		if err := lock.Lock(); err != nil {
-			return
+			return err
 		}
-	} else if ok, err := lock.TryLock(); err != nil || !ok {
-		return
+	} else if ok, err := lock.TryLock(); err != nil {
+		return err
+	} else if !ok {
+		return nil
 	}
 	defer lock.Unlock()
 	entry, err := readCache(path)
@@ -270,8 +274,9 @@ func modifyCache(configDir string, wait bool, fn func(*cacheEntry) bool) {
 		entry = &cacheEntry{}
 	}
 	if fn(entry) {
-		writeCache(path, entry)
+		return writeCache(path, entry)
 	}
+	return nil
 }
 
 func readCache(path string) (*cacheEntry, error) {
@@ -286,28 +291,28 @@ func readCache(path string) (*cacheEntry, error) {
 	return &entry, nil
 }
 
-func writeCache(path string, entry *cacheEntry) {
+func writeCache(path string, entry *cacheEntry) error {
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return
+		return err
 	}
 	data, err := json.MarshalIndent(entry, "", "  ")
 	if err != nil {
-		return
+		return err
 	}
 	tmp, err := os.CreateTemp(dir, ".update-check-*.tmp")
 	if err != nil {
-		return
+		return err
 	}
 	defer os.Remove(tmp.Name())
 	if _, err := tmp.Write(data); err != nil {
 		tmp.Close()
-		return
+		return err
 	}
 	if err := tmp.Close(); err != nil {
-		return
+		return err
 	}
-	_ = os.Rename(tmp.Name(), path)
+	return os.Rename(tmp.Name(), path)
 }
 
 func isNewer(latest, current string) (bool, error) {
