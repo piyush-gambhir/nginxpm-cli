@@ -25,15 +25,14 @@ export default function DefaultSearchDialog(props: SharedProps) {
 
   return (
     <SearchDialog search={search} onSearchChange={setSearch} isLoading={query.isLoading} {...props}>
-      <SearchDialogOverlay className="osmo-search-overlay" />
-      <SearchDialogContent className="osmo-search-dialog">
-        <SearchDialogHeader className="osmo-search-dialog__header">
-          <SearchDialogIcon className="osmo-search-dialog__icon" />
-          <SearchDialogInput className="osmo-search-dialog__input" />
-          <SearchDialogClose className="osmo-search-dialog__close" />
+      <SearchDialogOverlay />
+      <SearchDialogContent>
+        <SearchDialogHeader>
+          <SearchDialogIcon />
+          <SearchDialogInput />
+          <SearchDialogClose />
         </SearchDialogHeader>
         <SearchDialogList
-          className="osmo-search-dialog__results"
           items={query.data !== 'empty' ? query.data : null}
         />
       </SearchDialogContent>

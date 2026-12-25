@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { homeSocialImage } from '@/lib/metadata';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/instrument-serif';
 import type { CSSProperties } from 'react';
 import { Provider } from '@/components/provider';
 import {
@@ -29,6 +28,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: '/nginxpm-cli/favicon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/nginxpm-cli/apple-icon.png', sizes: '180x180' }],
   },
   openGraph: {
     type: 'website',
@@ -48,24 +48,14 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {
-  const rootStyle = {
-    ...(site.accent ? { '--site-accent': site.accent } : {}),
-  } as CSSProperties;
+  const rootStyle = { '--site-accent': site.accent } as CSSProperties;
 
   return (
     <html
       lang="en"
-      data-accent={site.accentName}
       style={rootStyle}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-      </head>
       <body className="flex flex-col min-h-screen">
         <Provider>{children}</Provider>
       </body>
