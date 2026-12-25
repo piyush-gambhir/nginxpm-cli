@@ -2,9 +2,9 @@ export const site = {
   name: 'nginxpm CLI',
   binary: 'nginxpm',
   repo: 'piyush-gambhir/nginxpm-cli',
-  tagline: 'Nginx Proxy Manager from your terminal',
+  tagline: 'Give your agent Nginx Proxy Manager',
   description:
-    'A fast, scriptable CLI for proxy hosts, redirections, streams, certificates, access lists, users, audit logs, and settings, built for humans and coding agents.',
+    'A fast, scriptable CLI for proxy hosts, redirections, streams, certificates, access lists, users, audit logs, and settings, built for coding agents first.',
   accent: 'oklch(0.75 0.15 150)',
   accentHex: '#5dc879',
   installCommand:
