@@ -1,0 +1,53 @@
+import { structuredDataDescription } from './site';
+
+/** The words on the home page. */
+export const home = {
+  lede:
+    'Manage proxy hosts, certificates and access lists from the command line or a script.',
+  platforms: 'For macOS and Linux.',
+  installNote: 'This gets the latest release and puts it on your machine.',
+  structuredDescription: structuredDataDescription,
+  keywords: [
+    'coding agent',
+    'AI agent CLI',
+    'agent harness',
+    'MCP-free shell integration',
+    'terminal automation',
+    'nginxpm automation',
+  ],
+  coversIntro: 'Everything in the Nginx Proxy Manager admin page.',
+  areas: [
+    {
+      title: 'Hosts',
+      body: 'Create, change, enable and disable proxy hosts, redirections and 404 hosts.',
+      href: '/docs/commands/hosts',
+    },
+    {
+      title: 'Streams, certificates and access',
+      body: 'Forward TCP and UDP ports, create and renew certificates, and control who gets in.',
+      href: '/docs/commands/streams-certificates-access',
+    },
+    {
+      title: 'Users and settings',
+      body: 'Manage users, read the audit log and change server settings.',
+      href: '/docs/commands/administration',
+    },
+    {
+      title: 'Accounts',
+      body: 'Sign in with your email and password, or set them as environment variables for scripts.',
+      href: '/docs/authentication',
+    },
+  ],
+  steps: [
+    {
+      title: 'Connect',
+      body: 'Enter your server address, email and password.',
+      command: 'nginxpm login',
+    },
+    {
+      title: 'Try it',
+      body: 'List your proxy hosts.',
+      command: 'nginxpm proxy list',
+    },
+  ],
+};

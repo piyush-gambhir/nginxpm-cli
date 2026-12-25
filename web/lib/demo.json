@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "label": "See all my proxy hosts",
+      "command": "nginxpm proxy list",
+      "output": "ID  DOMAINS                       FORWARD                SSL   ENABLED\n1   example.com, www.example.com  http://10.0.0.12:3000  1     yes\n2   api.example.com               http://10.0.0.12:8080  2     yes\n3   grafana.example.com           http://10.0.0.20:3001  3     yes\n4   files.example.com             http://10.0.0.31:8000  4     yes\n5   staging.example.com           http://10.0.0.40:3000  none  no"
+    },
+    {
+      "label": "Check when certs expire",
+      "command": "nginxpm cert list",
+      "output": "ID  NICE NAME            PROVIDER     DOMAINS                       EXPIRES\n1   example.com          letsencrypt  example.com, www.example.com  2027-02-20T08:12:31.000Z\n2   api.example.com      letsencrypt  api.example.com               2027-02-20T08:14:02.000Z\n3   grafana.example.com  letsencrypt  grafana.example.com           2027-01-04T16:40:55.000Z\n4   files.example.com    letsencrypt  files.example.com             2027-03-11T11:05:19.000Z"
+    },
+    {
+      "label": "Renew a certificate",
+      "command": "nginxpm cert renew 3",
+      "output": "Certificate 3 renewed."
+    },
+    {
+      "label": "See who changed what",
+      "command": "nginxpm audit list",
+      "output": "ID  DATE                      USER ID  ACTION    OBJECT TYPE  OBJECT ID\n58  2026-12-18T09:41:07.000Z  1        disabled  proxy-host   5\n57  2026-12-17T15:22:40.000Z  2        updated   proxy-host   2\n56  2026-12-11T12:06:03.000Z  2        created   proxy-host   4\n55  2026-12-11T12:05:21.000Z  2        created   certificate  4\n54  2026-12-09T08:30:12.000Z  1        created   user         2"
+    }
+  ],
+  "formats": {
+    "command": "nginxpm status",
+    "table": "STATUS  VERSION  SETUP\nOK      2.13.5   true",
+    "json": "{\n  \"status\": \"OK\",\n  \"version\": {\n    \"major\": 2,\n    \"minor\": 13,\n    \"revision\": 5\n  },\n  \"setup\": true\n}",
+    "yaml": "setup: true\nstatus: OK\nversion:\n    major: 2\n    minor: 13\n    revision: 5"
+  },
+  "refused": {
+    "command": "nginxpm --read-only proxy delete 4",
+    "output": "Error: command 'nginxpm proxy delete' is blocked in read-only mode; remove read_only from the profile or disable the read-only environment setting to permit writes"
+  }
+}
