@@ -1,23 +1,17 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { Mark } from '@/components/mark';
 import { appName, gitConfig } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <>
-          <span className="docs-nav__prompt" aria-hidden>&gt;_</span>
-          <span className="docs-nav__wordmark">{appName}</span>
-        </>
+        <span className="flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.01em]">
+          <Mark />
+          {appName}
+        </span>
       ),
     },
-    links: [
-      {
-        text: 'Documentation',
-        url: '/docs',
-        active: 'nested-url',
-      },
-    ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }
