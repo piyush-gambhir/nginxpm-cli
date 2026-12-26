@@ -22,6 +22,8 @@ export const home = {
     checkCommand: 'nginxpm user current -o json',
     resolveCommand: 'nginxpm commands resolve -- proxy delete 4',
     envPrefix: 'NGINXPM',
+    reads: ['cert list', 'proxy list'],
+    writes: ['cert renew', 'proxy delete'],
   },
   coversIntro: 'Everything in the Nginx Proxy Manager admin page.',
   areas: [
