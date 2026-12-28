@@ -101,17 +101,17 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(techArticle) }}
       />
-      <DocsPage className="docs-page" toc={page.data.toc} full={page.data.full}>
-        <DocsTitle className="docs-page__title">{page.data.title}</DocsTitle>
-        <DocsDescription className="docs-page__description mb-0">{page.data.description}</DocsDescription>
-        <div className="docs-page__actions flex flex-row gap-2 items-center pb-6">
+      <DocsPage toc={page.data.toc} full={page.data.full}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+        <div className="page-actions flex items-center gap-2 pb-6">
           <MarkdownCopyButton markdownUrl={markdownUrl} />
           <ViewOptionsPopover
             markdownUrl={markdownUrl}
             githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/${sourcePath(page.path)}`}
           />
         </div>
-        <DocsBody className="docs-page__body">
+        <DocsBody>
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
