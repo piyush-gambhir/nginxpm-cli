@@ -1,7 +1,18 @@
+import { Route, ScrollText, ShieldCheck } from 'lucide-react';
 import { structuredDataDescription } from './site';
 
 /** The words on the home page. */
 export const home = {
+  heading: 'Manage your proxies from the shell',
+  intro:
+    'Route domains, renew certificates and see who changed what in Nginx Proxy Manager, or let your coding agent do it.',
+  /** Tabs of the demo, in the order of the sessions in demo.json. */
+  examples: [
+    { title: 'Renew', icon: ShieldCheck },
+    { title: 'Trace', icon: Route },
+    { title: 'Audit', icon: ScrollText },
+  ],
+  /** The social card's description. */
   lede:
     'Your agent can put a service on a domain, renew a certificate and find out who changed what.',
   installNote: 'This gets the latest release and puts it on your machine.',
@@ -24,6 +35,10 @@ export const home = {
     envPrefix: 'NGINXPM',
     reads: ['cert list', 'proxy list'],
     writes: ['cert renew', 'proxy delete'],
+  },
+  cards: {
+    title: 'Every card is one command',
+    body: 'Pick one to copy the command behind it.',
   },
   coversIntro: 'Everything in the Nginx Proxy Manager admin page.',
   areas: [
@@ -48,16 +63,9 @@ export const home = {
       href: '/docs/authentication',
     },
   ],
-  steps: [
-    {
-      title: 'Sign in',
-      body: 'Enter your server address, email and password.',
-      command: 'nginxpm login',
-    },
-    {
-      title: 'Try it',
-      body: 'List your proxy hosts.',
-      command: 'nginxpm proxy list',
-    },
-  ],
+  signIn: {
+    title: 'Sign in',
+    body: 'Enter your server address, email and password.',
+    command: 'nginxpm login',
+  },
 };
