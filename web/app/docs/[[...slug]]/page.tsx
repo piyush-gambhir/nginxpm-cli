@@ -29,7 +29,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  const MDX = page.data.body;
+  const { body: MDX, toc } = await page.data.load();
   const markdownUrl = `${siteUrl}${getPageMarkdownUrl(page).url}`;
   const summary =
     page.data.description ?? `Technical documentation for ${page.data.title}.`;
@@ -101,7 +101,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(techArticle) }}
       />
-      <DocsPage toc={page.data.toc} full={page.data.full}>
+      <DocsPage toc={toc} full={page.data.full}>
         <DocsTitle>{page.data.title}</DocsTitle>
         <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
         <div className="page-actions flex items-center gap-2 pb-6">
